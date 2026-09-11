@@ -5,7 +5,7 @@ and its sub-issues.
 The items each block must satisfy are defined in the [D1 design sign-off checklist][D1 checklist];
 the sign-off procedure is described in [stages.md][stages].
 
-Status as of 2026-09-07: **2 of 19 blocks signed off**, 5 more drafted on the `d1_signoffs`
+Status as of 2026-09-07: **2 of 16 blocks signed off**, with more drafted on their own
 branch and awaiting review.
 A block is only ticked below once its sign-off pull request is approved and merged.
 
@@ -13,8 +13,6 @@ A block is only ticked below once its sign-off pull request is approved and merg
 
 - [ ] AXI crossbar — [#483][483]
 - [ ] Clock manager — [#497][497], drafted: [doc/proj/clkmgr.md][clkmgr]
-- [ ] CVA6-CHERI — [#485][485]
-- [ ] Debug module — [#481][481]
 - [ ] Entropy source — [#488][488], drafted: [doc/proj/entropy_src.md][entropy_src]
 - [ ] GPIO — [#492][492], drafted: [doc/proj/gpio.md][gpio]
 - [ ] I2C — [#493][493], drafted: [doc/proj/i2c.md][i2c]
@@ -24,10 +22,9 @@ A block is only ticked below once its sign-off pull request is approved and merg
 - [ ] Power manager — [#499][499]
 - [ ] Reset manager — [#498][498]
 - [ ] ROM control — [#487][487]
-- [ ] SPI device — [#494][494]
-- [ ] SPI host — [#495][495]
-- [ ] SRAM — [#482][482]
-- [ ] Tag controller — [#480][480]
+- [ ] SPI device — [#494][494], drafted: [doc/proj/spi_device.md][spi_device]
+- [ ] SPI host — [#495][495], drafted: [doc/proj/spi_host.md][spi_host]
+- [ ] SRAM — [#482][482], drafted: [doc/proj/sram.md][sram]
 - [x] TileLink crossbar — [#484][484], [doc/proj/xbar_peri.md][xbar_peri]
 - [ ] Timer — [#491][491]
 - [x] UART — [#496][496], [doc/proj/uart.md][uart]
@@ -58,12 +55,9 @@ block's design or verification), and update the status table in [stages.md][stag
 
 [issue50]: https://github.com/lowRISC/mocha/issues/50
 [479]: https://github.com/lowRISC/mocha/issues/479
-[480]: https://github.com/lowRISC/mocha/issues/480
-[481]: https://github.com/lowRISC/mocha/issues/481
 [482]: https://github.com/lowRISC/mocha/issues/482
 [483]: https://github.com/lowRISC/mocha/issues/483
 [484]: https://github.com/lowRISC/mocha/issues/484
-[485]: https://github.com/lowRISC/mocha/issues/485
 [486]: https://github.com/lowRISC/mocha/issues/486
 [487]: https://github.com/lowRISC/mocha/issues/487
 [488]: https://github.com/lowRISC/mocha/issues/488
@@ -81,6 +75,9 @@ block's design or verification), and update the status table in [stages.md][stag
 [stages]: doc/proj/stages.md
 [D1 checklist]: doc/proj/stages.md#d1-design-sign-off-checklist
 [template]: doc/proj/checklist_template.md
+[spi_device]: doc/proj/spi_device.md
+[spi_host]: doc/proj/spi_host.md
+[sram]: doc/proj/sram.md
 [uart]: doc/proj/uart.md
 [xbar_peri]: doc/proj/xbar_peri.md
 [clkmgr]: doc/proj/clkmgr.md
