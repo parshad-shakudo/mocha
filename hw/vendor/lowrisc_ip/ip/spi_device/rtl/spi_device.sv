@@ -1978,14 +1978,19 @@ module spi_device
   `ASSERT_KNOWN(RamCfgRspSys2SpiKnownO_A, ram_cfg_rsp_sys2spi_o)
   `ASSERT_KNOWN(RamCfgRspSpi2SysKnownO_A, ram_cfg_rsp_spi2sys_o)
   `ASSERT_KNOWN(SckMonitorKnownO_A, sck_monitor_o)
-  // passthrough_o.s is excluded because it is a combinational feedthrough
-  // of the host SPI data pads, so it is unknown whenever no host is driving the bus.
+  // passthrough_o.s is a combinational feedthrough of the host SPI data pads, so it is only
+  // known while passthrough is active, the host has asserted CSb and the lane is driven.
   `ASSERT_KNOWN(PassthroughEnKnownO_A,    passthrough_o.passthrough_en)
   `ASSERT_KNOWN(PassthroughSckKnownO_A,   passthrough_o.sck)
   `ASSERT_KNOWN(PassthroughSckEnKnownO_A, passthrough_o.sck_en)
   `ASSERT_KNOWN(PassthroughCsbKnownO_A,   passthrough_o.csb)
   `ASSERT_KNOWN(PassthroughCsbEnKnownO_A, passthrough_o.csb_en)
   `ASSERT_KNOWN(PassthroughSEnKnownO_A,   passthrough_o.s_en)
+  for (genvar i = 0; i < 4; i++) begin : gen_passthrough_s_known
+    `ASSERT_KNOWN_IF(PassthroughSKnownO_A, passthrough_o.s[i],
+                     passthrough_o.s_en[i] && passthrough_o.passthrough_en &&
+                     !passthrough_o.csb)
+  end
 
   // Assume the tpm_en is set when TPM transaction is idle.
   `ASSUME(TpmEnableWhenTpmCsbIdle_M, $rose(cfg_tpm_en) |-> cio_tpm_csb_i)
