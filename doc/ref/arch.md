@@ -111,6 +111,44 @@ In terms of output, the top-level will need output signals:<!-- tvdygx_x -->
 Mocha will instantiate CVA6-CHERI.<!-- t7q0t4_x -->
 This is specified in [cva6-cheri.md][cva6-cheri-spec].<!-- v78vdz_x -->
 
+## AXI crossbar specification
+
+The AXI crossbar connects the managers in the main clock domain to the main memory and the uncached peripherals.
+It is the PULP platform crossbar described in [axi_xbar.md][axi-xbar-spec], configured as given here.
+
+The crossbar has two manager ports:
+- Port 0: CVA6-CHERI.
+- Port 1: the debug module system bus access.
+
+It has eight subordinate ports, each decoding one address window:
+
+| Port | Subordinate        | Base address | Size     |
+|------|--------------------|--------------|----------|
+| 0    | ROM                | 0x00080000   | 32 KiB   |
+| 1    | SRAM               | 0x10000000   | 128 KiB  |
+| 2    | Debug module       | 0x20000000   | 4 KiB    |
+| 3    | Mailbox            | 0x20010000   | 64 KiB   |
+| 4    | DV software window | 0x20020000   | 256 B    |
+| 5    | Rest of chip       | 0x30000000   | 32 KiB   |
+| 6    | TileLink crossbar  | 0x40000000   | 256 MiB  |
+| 7    | DRAM               | 0x80000000   | 1016 MiB |
+
+A decode window may be smaller than the range the [memory map](#memory-map) reserves for that function.
+An access to an address outside every window, including the reserved but undecoded part of a range, must get a decode error (DECERR) from the crossbar and must not reach any subordinate.
+A read that gets a decode error must still return as many beats as the burst requested.
+There is no default subordinate port.
+
+All ports are AXI4 with 64-bit addresses and 64-bit data.
+Manager-side IDs are 4 bits wide.
+On the subordinate side the crossbar prepends the manager port number, so subordinate-side IDs are 5 bits wide and the response is returned to the issuing manager with its original ID.
+Every channel carries one user bit, the CHERI tag, which the crossbar must pass through unchanged in both directions.
+
+Each manager port can have at most 10 transactions in flight.
+Each subordinate port can have at most 6 transactions in flight per ID.
+Uniqueness of an ID is judged on its least significant bit only.
+Transactions with the same ID and direction from one manager must complete in the order they were issued; the crossbar does this by stalling a transaction to a different subordinate while earlier transactions with the same ID are outstanding.
+The AW and AR channels are registered at both the manager and subordinate sides of the crossbar, and the W channel does not fall through.
+
 ## SRAM specification
 
 The static random-access memory (SRAM) in CHERI Mocha is mainly used as the stack and heap for the boot firmware that lives in the read-only memory (ROM).<!-- 21k32t_x -->
@@ -150,3 +188,4 @@ Tags should be stored in a separate block of memory from the data, this is to al
 The initial value of the SRAM including the tags is undefined at start-up.<!-- hqbiau -->
 
 [cva6-cheri-spec]: ./cva6-cheri.md
+[axi-xbar-spec]: ../../hw/vendor/pulp_axi/doc/axi_xbar.md
