@@ -61,7 +61,7 @@ The DUT's own output-known checks stay in the RTL.
 The response bounds are measured from the point the memory has everything it needs -- the last write beat, or the read request -- so they do not depend on how the manager paces the channels.
 `CapReadRuserBeatsAgree_A` excludes a tag write landing between a capability read's two beats: the beats are separate memory accesses, and a write the manager has not ordered against the read may be seen by either of them.
 
-[axi_sram]: ../../../top_chip/rtl/axi_sram.sv
+[axi_sram]: ../rtl/axi_sram.sv
 [arch]: ../../../../doc/ref/arch.md
 [vplan]: ../data/axi_sram_vplan.hjson
 [top_chip_dv]: ../../../top_chip/dv/README.md
